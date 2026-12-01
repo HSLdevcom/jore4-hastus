@@ -46,6 +46,7 @@ object ConversionsToGraphQL {
             booking_description_i18n = mapToFiJson(vehicleScheduleFrame.bookingDescription),
             name_i18n = mapToFiJson(vehicleScheduleFrame.name),
             priority = OptionalInput.Defined(Constants.VEHICLE_SCHEDULE_FRAME_PRIORITY_STAGING),
+            user_id = OptionalInput.Defined(vehicleScheduleFrame.userId),
             validity_start = OptionalInput.Defined(vehicleScheduleFrame.validityStart),
             validity_end = OptionalInput.Defined(vehicleScheduleFrame.validityEnd),
             vehicle_services =

@@ -11,6 +11,7 @@ import java.time.LocalDate
  * @property bookingDescription Description of the associated booking
  * @property validityStart Date from when this frame is in effect
  * @property validityEnd Date when this frame is no longer in effect
+ * @property userId Authenticated user who imported this staging frame
  * @property vehicleServices List of vehicle services in this schedule frame
  */
 data class JoreVehicleScheduleFrame(
@@ -20,5 +21,6 @@ data class JoreVehicleScheduleFrame(
     val bookingDescription: String,
     val validityStart: LocalDate,
     val validityEnd: LocalDate,
+    val userId: String,
     val vehicleServices: List<JoreVehicleService>
 )

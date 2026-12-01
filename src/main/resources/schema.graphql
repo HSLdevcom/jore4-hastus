@@ -8111,6 +8111,8 @@ type timetables_vehicle_schedule_vehicle_schedule_frame {
   ): jsonb
   "The priority of the timetable definition. The definition may be overridden by higher priority definitions."
   priority: Int!
+  "The authenticated subject of the user who imported this frame."
+  user_id: String
   "OPERATING DAY when the VEHICLE SCHEDULE FRAME validity ends (inclusive). Null if always will be valid."
   validity_end: date!
   """
@@ -8188,6 +8190,8 @@ type timetables_vehicle_schedule_vehicle_schedule_frame_max_fields {
   label: String
   "The priority of the timetable definition. The definition may be overridden by higher priority definitions."
   priority: Int
+  "The authenticated subject of the user who imported this frame."
+  user_id: String
   "OPERATING DAY when the VEHICLE SCHEDULE FRAME validity ends (inclusive). Null if always will be valid."
   validity_end: date
   "OPERATING DAY when the VEHICLE SCHEDULE FRAME validity starts (inclusive). Null if always has been valid."
@@ -15265,6 +15269,8 @@ input timetables_vehicle_schedule_vehicle_schedule_frame_insert_input {
   name_i18n: jsonb
   "The priority of the timetable definition. The definition may be overridden by higher priority definitions."
   priority: Int
+  "The authenticated subject of the user who imported this frame."
+  user_id: String
   "OPERATING DAY when the VEHICLE SCHEDULE FRAME validity ends (inclusive). Null if always will be valid."
   validity_end: date
   "OPERATING DAY when the VEHICLE SCHEDULE FRAME validity starts (inclusive). Null if always has been valid."

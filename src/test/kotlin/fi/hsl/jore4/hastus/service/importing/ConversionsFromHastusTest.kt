@@ -133,13 +133,15 @@ class ConversionsFromHastusTest {
                     hastusData,
                     vehicleTypeIndex,
                     dayTypeIndex,
-                    journeyPatternRefsIndexedByRouteId
+                    journeyPatternRefsIndexedByRouteId,
+                    USER_ID
                 )
 
             assertEquals(hastusBookingRecordName, vehicleScheduleFrame.label)
             assertEquals(hastusBookingRecordName, vehicleScheduleFrame.name)
             assertEquals("booking", vehicleScheduleFrame.bookingLabel)
             assertEquals("description", vehicleScheduleFrame.bookingDescription)
+            assertEquals(USER_ID, vehicleScheduleFrame.userId)
 
             assertEquals(2, vehicleScheduleFrame.vehicleServices.size)
 
@@ -284,7 +286,8 @@ class ConversionsFromHastusTest {
                         hastusData,
                         vehicleTypeIndex,
                         dayTypeIndex,
-                        journeyPatternRefsIndexedByRouteId
+                        journeyPatternRefsIndexedByRouteId,
+                        USER_ID
                     )
                 }
 
@@ -365,6 +368,7 @@ class ConversionsFromHastusTest {
 
         private val MONDAY_DAY_TYPE_ID = UUID.randomUUID()
         private val FRIDAY_DAY_TYPE_ID = UUID.randomUUID()
+        private const val USER_ID = "authenticated-user"
 
         fun generateApplicationRecord() =
             ApplicationRecord(
