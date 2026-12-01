@@ -25,6 +25,7 @@ class ImportService(
         csv: String,
         hasuraHeaders: Map<String, String>
     ): UUID? {
+        val userId: String = getAuthenticatedUserId(hasuraHeaders)
         val hastusItems: List<ImportableItem> = getHastusDataItems(csv)
         val graphQLService: GraphQLService = graphQLServiceFactory.createForSession(hasuraHeaders)
 
@@ -59,7 +60,8 @@ class ImportService(
                 hastusItems,
                 vehicleTypeIndex,
                 dayTypeIndex,
-                journeyPatternRefIndex
+                journeyPatternRefIndex,
+                userId
             )
 
         val selectedJourneyPatternRefs: Collection<JoreJourneyPatternRef> = journeyPatternRefIndex.values
@@ -68,6 +70,15 @@ class ImportService(
     }
 
     private fun getHastusDataItems(csv: String): List<ImportableItem> = filterOutDeadRunItems(READER.parseCsv(csv))
+
+    private fun getAuthenticatedUserId(headers: Map<String, String>): String =
+        headers
+            .entries
+            .firstOrNull { it.key.equals("x-hasura-user-id", ignoreCase = true) }
+            ?.value
+            ?.trim()
+            ?.takeIf { it.isNotEmpty() }
+            ?: throw MissingAuthenticatedUserIdException()
 
     companion object {
         private val READER = CsvReader(";")

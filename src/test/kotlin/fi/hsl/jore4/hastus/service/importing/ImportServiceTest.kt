@@ -48,8 +48,16 @@ class ImportServiceTest(
     private fun getHasuraHeaders(): Map<String, String> =
         mapOf(
             "X-Hasura-Role" to HASURA_ROLE,
-            "X-Hasura-Admin-Secret" to hasuraSecret
+            "X-Hasura-Admin-Secret" to hasuraSecret,
+            "X-Hasura-User-Id" to USER_ID
         )
+
+    @Test
+    fun `rejects import when authenticated user ID is missing`() {
+        assertFailsWith<MissingAuthenticatedUserIdException> {
+            service.importTimetablesFromCsv("", emptyMap())
+        }
+    }
 
     @Test
     fun `when journey-pattern-ref exists for both directions`() {
@@ -147,6 +155,8 @@ class ImportServiceTest(
     }
 
     companion object {
+        private const val USER_ID = "authenticated-user"
+
         private fun readAsString(resource: Resource): String {
             try {
                 return InputStreamReader(resource.inputStream, Charsets.ISO_8859_1)

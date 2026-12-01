@@ -31,7 +31,8 @@ object ConversionsFromHastus {
         hastusData: List<ImportableItem>,
         vehicleTypeIndex: Map<Int, UUID>,
         dayTypeIndex: Map<String, UUID>,
-        journeyPatternRefIndex: Map<RouteLabelAndDirection, JoreJourneyPatternRef>
+        journeyPatternRefIndex: Map<RouteLabelAndDirection, JoreJourneyPatternRef>,
+        userId: String
     ): JoreVehicleScheduleFrame {
         val hastusBookingRecord: BookingRecord = hastusData.filterIsInstance<BookingRecord>().first()
         val hastusVehicleScheduleRecord: VehicleScheduleRecord =
@@ -83,6 +84,7 @@ object ConversionsFromHastus {
             hastusBookingRecord.bookingDescription,
             hastusBookingRecord.startDate,
             hastusBookingRecord.endDate,
+            userId,
             vehicleServices
         )
     }

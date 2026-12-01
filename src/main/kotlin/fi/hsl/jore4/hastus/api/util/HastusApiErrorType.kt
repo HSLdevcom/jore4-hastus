@@ -9,6 +9,7 @@ import fi.hsl.jore4.hastus.service.importing.CannotFindJourneyPatternRefByStopPo
 import fi.hsl.jore4.hastus.service.importing.CannotFindJourneyPatternRefByTimingPlaceLabelsException
 import fi.hsl.jore4.hastus.service.importing.ErrorWhileProcessingHastusDataException
 import fi.hsl.jore4.hastus.service.importing.InvalidHastusDataException
+import fi.hsl.jore4.hastus.service.importing.MissingAuthenticatedUserIdException
 
 enum class HastusApiErrorType {
     CannotFindJourneyPatternRefByRouteLabelAndDirectionError,
@@ -20,6 +21,7 @@ enum class HastusApiErrorType {
     IllegalArgumentError,
     InvalidHastusDataError,
     LastStopNotTimingPointError,
+    MissingAuthenticatedUserIdError,
     TooFewStopPointsError,
     UnknownError;
 
@@ -35,6 +37,7 @@ enum class HastusApiErrorType {
                 is IllegalArgumentException -> IllegalArgumentError
                 is InvalidHastusDataException -> InvalidHastusDataError
                 is LastStopNotTimingPointException -> LastStopNotTimingPointError
+                is MissingAuthenticatedUserIdException -> MissingAuthenticatedUserIdError
                 is TooFewStopPointsException -> TooFewStopPointsError
                 else -> UnknownError
             }
