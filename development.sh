@@ -102,8 +102,7 @@ ensure_hasura_submodule_initialized() {
   if [ ! -d jore4-hasura/test ]; then
     echo "jore4-hasura submodule not found! Initializing..."
 
-    git submodule init
-    git submodule update
+    git submodule update --init -- jore4-hasura
     echo "jore4-hasura submodule: setting sparse checkout..."
     cd jore4-hasura
     git sparse-checkout init --cone
@@ -111,15 +110,16 @@ ensure_hasura_submodule_initialized() {
     cd -
 
     echo "jore4-hasura submodule initialized."
+  else
+    git submodule update -- jore4-hasura
   fi
 
-  echo "jore4-hasura submodule: updating..."
-  git submodule update --remote
   echo "jore4-hasura submodule up to date."
 }
 
 # jore4-testdb - Jore 4 database. This is the database used when starting the application.
 # jore4-testdb-test - Jore 4 database instance for the integration tests.
+# jore4-tiamat-test - Migrates stopregistry before the test Hasura migrations run.
 # jore4-hasura - Hasura. We have to start Hasura because it ensures that db migrations are run to the Jore 4 database.
 # jore4-hasura-test - Hasura instance used in the integration tests to run db migrations to the Jore 4 database.
 
@@ -129,7 +129,7 @@ start_all() {
 }
 
 start_deps() {
-  $DOCKER_COMPOSE_CMD -f ./docker/docker-compose.test.yml up -d jore4-testdb jore4-hasura jore4-testdb-test jore4-hasura-test
+  $DOCKER_COMPOSE_CMD -f ./docker/docker-compose.test.yml up -d --wait --wait-timeout 600 jore4-testdb jore4-hasura jore4-testdb-test jore4-hasura-test
 }
 
 stop_all() {

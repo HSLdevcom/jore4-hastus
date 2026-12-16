@@ -18,5 +18,8 @@ services:
       - SKIP_SET_VARIABLE_SECRET_OVERRIDE=true
       - DB_HOSTNAME=jore4-testdb-test
     depends_on:
-      jore4-testdb-test:
+      # Hasura migrations require the stopregistry tables created by Tiamat.
+      jore4-tiamat-test:
         condition: service_healthy
+    healthcheck:
+      start_period: 5m
