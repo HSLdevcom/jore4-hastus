@@ -16,6 +16,7 @@ Uses maven to build the project, use `mvn install` to build the server. You can 
 `development.sh` provides several commands to run the server in a docker container:
 
 - `start` runs the server in port 3008
+- `start:deps` starts development and test dependencies and waits for Tiamat and Hasura to migrate the test database (`jore4main` on port 6433)
 - `stop` stops the container
 - `remove` removes the docker container
 - `build` builds the server locally using maven
