@@ -29,10 +29,10 @@ Tests use `timetables-data-inserter` from
 included as a Git submodule. The submodule is automatically initialised when
 dependencies are set up by running `development.sh`.
 
-When the submodule is updated, to get the newest version of inserter you need to:
-- Update git submodules with `git submodule update`
-- Install dependencies and build the timetables data inserter with `development.sh`,
-  by running either of the `start` tasks or `build:data-inserter`
+Keep the submodule pinned to the source revision of the test Hasura image in
+[docker-compose.test.yml](docker/docker-compose.test.yml) so the inserter uses
+the migrated table names. Both `start` tasks and `build:data-inserter` check out
+the pinned revision and build the inserter.
 
 
 ### Updating GraphQL schema
