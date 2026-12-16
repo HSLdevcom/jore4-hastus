@@ -7,11 +7,29 @@ services:
     ports:
       - "127.0.0.1:6433:5432"
 
+  # Use the main-database images until they are the bundle defaults.
+  jore4-tiamat-test:
+    extends:
+      file: docker-compose.base.yml
+      service: jore4-tiamat-base
+    container_name: "tiamat-test"
+    image: "${TIAMAT_DOCKER_IMAGE:-crjore4prod001.azurecr.io/jore4-tiamat:use-main-database-2026-12-14-8798f2b56ab877d017c7b0d842f2bcd1b4519b6d"
+    environment:
+      - SKIP_SET_VARIABLE_SECRET_OVERRIDE=true
+      - TIAMAT_DB_HOSTNAME=jore4-testdb-test
+    depends_on:
+      jore4-testdb-test:
+        condition: service_healthy
+    healthcheck:
+      interval: 10s
+      start_period: 5m
+
   jore4-hasura-test:
     extends:
       file: docker-compose.base.yml
       service: jore4-hasura-base
     container_name: "hasura-test"
+    image: "${HASURA_DOCKER_IMAGE:-crjore4prod001.azurecr.io/jore4-hsl-hasura:main-metadata-2026-12-15-9e31bb2214350a1e3636a2d7537dbcba5e090e4f"
     ports:
       - "127.0.0.1:3202:8080"
     environment:
