@@ -22,6 +22,18 @@ services:
     ports:
       - "127.0.0.1:6432:5432"
 
+  jore4-tiamat:
+    extends:
+      file: docker-compose.base.yml
+      service: jore4-tiamat-base
+    depends_on:
+      jore4-testdb:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3010:1888"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
   jore4-hasura:
     container_name: "hasura"
     ports:
@@ -29,5 +41,5 @@ services:
     # Waiting for database to be ready to avoid startup delay due to hasura crashing at startup if db is offline
     # Note: this should only be done in development setups as Kubernetes does not allow waiting for services to be ready
     depends_on:
-      jore4-testdb:
+      jore4-tiamat:
         condition: service_healthy
